@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva reserva</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<nav class="barra-navegacion">
+    <div class="contenedor-nav">
+        <a class="boton boton-gris" href="/hoteles">Volver</a>
+    </div>
+</nav>
+
+<div class="contenedor-principal">
+    <h1 class="titulo-pagina">Reservar hotel</h1>
+
+    <form th:action="@{/reservas/guardar}" method="post" th:object="${reserva}" class="formulario-hotel">
+
+        <input type="hidden" th:field="*{hotel.id}">
+
+        <div class="campo-formulario">
+            <label>Hotel</label>
+            <input type="text" th:value="${hotel.nombre}" class="input-texto" readonly>
+        </div>
+
+        <div class="campo-formulario">
+            <label>Nombre del cliente</label>
+            <input type="text" th:field="*{nombreCliente}" class="input-texto" required>
+        </div>
+
+        <div class="campo-formulario">
+            <label>Email</label>
+            <input type="email" th:field="*{email}" class="input-texto" required>
+        </div>
+
+        <div class="campo-formulario">
+            <label>Teléfono</label>
+            <input type="text" th:field="*{telefono}" class="input-texto" required>
+        </div>
+
+        <div class="campo-formulario">
+            <label>Fecha entrada</label>
+            <input type="date" th:field="*{fechaEntrada}" class="input-texto" required>
+        </div>
+
+        <div class="campo-formulario">
+            <label>Fecha salida</label>
+            <input type="date" th:field="*{fechaSalida}" class="input-texto" required>
+        </div>
+
+        <div class="campo-formulario">
+            <label>Número de personas</label>
+            <input type="number" th:field="*{numPersonas}" class="input-texto" required>
+        </div>
+
+        <div class="campo-formulario">
+            <label>Precio total</label>
+            <input type="number" step="0.01" th:field="*{precioTotal}" class="input-texto" required>
+        </div>
+
+        <div class="acciones-formulario">
+            <button type="submit" class="boton boton-verde">Guardar reserva</button>
+            <a href="/hoteles" class="boton boton-gris">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

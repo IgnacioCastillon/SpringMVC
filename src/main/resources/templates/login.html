@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<nav class="barra-navegacion">
+</nav>
+
+<div class="contenedor-login">
+
+    <div class="formulario-login">
+
+        <h2 class="titulo-login">Login</h2>
+
+        <form method="post" action="/login">
+
+            <div class="campo-formulario">
+                <label>Email</label>
+                <input type="text" name="email" class="input-texto">
+            </div>
+
+            <div class="campo-formulario">
+                <label>Password</label>
+                <input type="password" name="password" class="input-texto">
+            </div>
+
+            <button type="submit" class="boton boton-azul boton-completo">
+                Entrar
+            </button>
+
+        </form>
+
+        <p class="mensaje-error"
+           th:if="${error}"
+           th:text="${error}">
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

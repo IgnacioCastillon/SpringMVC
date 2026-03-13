@@ -1,0 +1,298 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #222;
+}
+
+.barra-navegacion {
+    background-color: #1f2937;
+    padding: 15px 30px;
+    margin-bottom: 30px;
+}
+
+.contenedor-nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.contenedor-principal {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.contenedor-login {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.titulo-principal {
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #1f2937;
+}
+
+.titulo-pagina {
+    font-size: 32px;
+    margin-bottom: 25px;
+    color: #1f2937;
+}
+
+.titulo-login {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #1f2937;
+}
+
+.descripcion {
+    text-align: center;
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.mensaje-exito {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.mensaje-error {
+    color: #dc2626;
+    margin-top: 15px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.boton {
+    display: inline-block;
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: white;
+}
+
+.boton:hover {
+    opacity: 0.9;
+}
+
+.boton-completo {
+    width: 100%;
+    text-align: center;
+}
+
+.boton-azul {
+    background-color: #2563eb;
+}
+
+.boton-verde {
+    background-color: #16a34a;
+}
+
+.boton-rojo {
+    background-color: #dc2626;
+}
+
+.boton-amarillo {
+    background-color: #f59e0b;
+    color: #222;
+}
+
+.boton-gris {
+    background-color: #6b7280;
+}
+
+.boton-borde {
+    border: 1px solid white;
+    background-color: transparent;
+    color: white;
+}
+
+.boton-borde:hover {
+    background-color: white;
+    color: #1f2937;
+}
+
+.acciones-principales {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.acciones-hotel {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.acciones-formulario {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.formulario-login {
+    background-color: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.formulario-hotel {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    max-width: 700px;
+}
+
+.campo-formulario {
+    margin-bottom: 18px;
+}
+
+.campo-formulario label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #374151;
+}
+
+.input-texto {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.input-texto:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.formulario-busqueda {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.campo-busqueda {
+    flex: 1;
+    min-width: 250px;
+}
+
+.campo-busqueda input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.boton-busqueda button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2563eb;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.boton-busqueda button:hover {
+    opacity: 0.9;
+}
+
+.lista-hoteles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.hotel {
+    width: calc(33.333% - 14px);
+}
+
+.tarjeta-hotel {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+    padding: 22px;
+    height: 100%;
+}
+
+.contenido-tarjeta {
+    width: 100%;
+}
+
+.nombre-hotel {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #1f2937;
+}
+
+.dato-hotel {
+    margin-bottom: 10px;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+@media (max-width: 992px) {
+    .hotel {
+        width: calc(50% - 10px);
+    }
+}
+
+@media (max-width: 768px) {
+    .hotel {
+        width: 100%;
+    }
+
+    .titulo-principal {
+        font-size: 30px;
+    }
+
+    .titulo-pagina {
+        font-size: 26px;
+    }
+
+    .barra-navegacion {
+        padding: 15px 20px;
+    }
+
+    .contenedor-principal {
+        padding: 15px;
+    }
+
+    .formulario-hotel,
+    .formulario-login {
+        padding: 20px;
+    }
+}

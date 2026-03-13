@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservas</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<nav class="barra-navegacion">
+    <div class="contenedor-nav">
+        <a class="boton boton-gris" href="/hoteles">Volver a hoteles</a>
+    </div>
+</nav>
+
+<div class="contenedor-principal">
+
+    <h1 class="titulo-pagina">Listado de reservas</h1>
+
+    <div th:if="${param.ok}" class="mensaje-exito">
+        Operación realizada correctamente.
+    </div>
+
+    <div class="lista-hoteles">
+
+        <div class="hotel" th:each="reserva : ${reservas}">
+            <div class="tarjeta-hotel">
+
+                <h3 class="nombre-hotel">
+                    Reserva <span th:text="${reserva.id}">1</span>
+                </h3>
+
+                <p class="dato-hotel">
+                    <strong>Cliente:</strong>
+                    <span th:text="${reserva.nombreCliente}">Ignacio</span>
+                </p>
+
+                <p class="dato-hotel">
+                    <strong>Email:</strong>
+                    <span th:text="${reserva.email}">correo@gmail.com</span>
+                </p>
+
+                <p class="dato-hotel">
+                    <strong>Teléfono:</strong>
+                    <span th:text="${reserva.telefono}">600111222</span>
+                </p>
+
+                <p class="dato-hotel">
+                    <strong>Hotel:</strong>
+                    <span th:text="${reserva.hotel.nombre}">Nombre hotel</span>
+                </p>
+
+                <p class="dato-hotel">
+                    <strong>Fecha entrada:</strong>
+                    <span th:text="${reserva.fechaEntrada}">2026-03-13</span>
+                </p>
+
+                <p class="dato-hotel">
+                    <strong>Fecha salida:</strong>
+                    <span th:text="${reserva.fechaSalida}">2026-03-15</span>
+                </p>
+
+                <p class="dato-hotel">
+                    <strong>Número de personas:</strong>
+                    <span th:text="${reserva.numPersonas}">2</span>
+                </p>
+
+                <p class="dato-hotel">
+                    <strong>Precio total:</strong>
+                    <span th:text="${reserva.precioTotal}">240</span> €
+                </p>
+
+                <div class="acciones-hotel">
+                    <form th:action="@{/reservas/borrar}" method="post" style="display:inline;">
+                        <input type="hidden" name="id" th:value="${reserva.id}">
+                        <button type="submit" class="boton boton-rojo"
+                                onclick="return confirm('¿Seguro que quieres borrar esta reserva?')">
+                            Borrar reserva
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

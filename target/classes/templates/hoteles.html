@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Hoteles</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<nav class="barra-navegacion">
+    <div class="contenedor-nav">
+        <a class="boton boton-verde" href="/hoteles/nuevo">Nuevo hotel</a>
+        <a class="boton boton-amarillo" href="/reservas">Reservas</a>
+        <a class="boton boton-rojo" href="/logout">Salir</a>
+    </div>
+</nav>
+
+<div class="contenedor-principal">
+
+    <h1 class="titulo-pagina">Listado de hoteles</h1>
+
+    <div th:if="${param.ok}" class="mensaje-exito">
+        Operación realizada correctamente.
+    </div>
+
+    <form method="get" action="/hoteles/buscar" class="formulario-busqueda">
+        <div class="campo-busqueda">
+            <input type="text" name="ciudad" placeholder="Buscar por ciudad">
+        </div>
+
+        <div class="boton-busqueda">
+            <button type="submit">Buscar</button>
+        </div>
+    </form>
+
+    <div class="lista-hoteles">
+
+        <div class="hotel" th:each="hotel : ${hoteles}">
+            <div class="tarjeta-hotel">
+
+                <h3 class="nombre-hotel" th:text="${hotel.nombre}">Nombre hotel</h3>
+
+                <p class="dato-hotel">
+                    <strong>Ciudad:</strong>
+                    <span th:text="${hotel.ciudad}">Málaga</span>
+                </p>
+
+                <p class="dato-hotel">
+                    <strong>Estrellas:</strong>
+                    <span th:text="${hotel.estrellas}">4</span>
+                </p>
+
+                <p class="dato-hotel">
+                    <strong>Precio:</strong>
+                    <span th:text="${hotel.precioNoche}">120</span> €
+                </p>
+
+                <div class="acciones-hotel">
+
+                    <a th:href="@{/hoteles/{id}(id=${hotel.id})}" class="boton boton-azul">
+                        Ver detalle
+                    </a>
+
+                    <a th:href="@{/hoteles/editar/{id}(id=${hotel.id})}" class="boton boton-amarillo">
+                        Editar
+                    </a>
+
+                    <form th:action="@{/hoteles/borrar}" method="post" style="display:inline;">
+                        <input type="hidden" name="id" th:value="${hotel.id}">
+                        <button type="submit" class="boton boton-rojo">
+                            Borrar
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+</html>

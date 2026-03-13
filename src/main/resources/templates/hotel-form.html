@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo hotel</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<nav class="barra-navegacion">
+</nav>
+
+<div class="contenedor-principal">
+
+    <h1 class="titulo-pagina">Crear hotel</h1>
+
+    <form method="post" action="/hoteles/guardar" th:object="${hotel}" class="formulario-hotel">
+
+        <div class="campo-formulario">
+            <label>Nombre</label>
+            <input type="text" th:field="*{nombre}" class="input-texto">
+        </div>
+
+        <div class="campo-formulario">
+            <label>Ciudad</label>
+            <input type="text" th:field="*{ciudad}" class="input-texto">
+        </div>
+
+        <div class="campo-formulario">
+            <label>Estrellas</label>
+            <input type="number" th:field="*{estrellas}" class="input-texto">
+        </div>
+
+        <div class="campo-formulario">
+            <label>Precio por noche</label>
+            <input type="number" th:field="*{precioNoche}" class="input-texto">
+        </div>
+
+        <div class="acciones-formulario">
+            <button type="submit" class="boton boton-verde">
+                Guardar
+            </button>
+
+            <a href="/hoteles" class="boton boton-gris">
+                Volver
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

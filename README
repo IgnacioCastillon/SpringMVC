@@ -1,0 +1,193 @@
+# Turismo4 – Aplicación Web de Gestión Turística
+
+## Descripción
+**Turismo4** es una aplicación web desarrollada con **Spring Boot MVC** que permite gestionar información turística almacenada en una base de datos.
+
+La aplicación permite visualizar, crear, editar y consultar hoteles, además de realizar reservas mediante una interfaz web basada en **Thymeleaf**.
+
+Este proyecto se ha desarrollado como parte del **Reto 6 de Desarrollo de Interfaces**, cuyo objetivo es crear una aplicación web tradicional que interactúe directamente con la base de datos utilizando el patrón **MVC**.
+
+---
+
+# Tecnologías utilizadas
+
+- Java
+- Spring Boot
+- Spring MVC
+- Thymeleaf
+- Spring Security
+- MySQL / MariaDB
+- HTML5
+- CSS3
+- Maven
+
+---
+
+# Funcionalidades
+
+La aplicación permite realizar las siguientes operaciones:
+
+## Autenticación
+- Login de usuario
+- Gestión de sesión mediante HttpSession
+- Logout
+
+## Gestión de hoteles
+- Ver listado de hoteles
+- Buscar hoteles por ciudad
+- Ver detalle de un hotel
+- Crear nuevo hotel
+- Editar hotel existente
+- Eliminar hotel
+
+## Gestión de reservas
+- Crear una reserva asociada a un hotel
+- Introducir datos del cliente
+- Seleccionar fechas de estancia
+- Ver listado de todas las reservas
+- Eliminar reservas
+
+---
+
+# Estructura del proyecto
+
+```
+src
+ ├── controller
+ │      HotelController.java
+ │      ReservaController.java
+ │      LoginController.java
+ │
+ ├── services
+ │      HotelService.java
+ │      ReservaService.java
+ │
+ ├── repositories
+ │      HotelRepository.java
+ │      ReservaRepository.java
+ │
+ ├── entities
+ │      Hotel.java
+ │      Reserva.java
+ │      Usuario.java
+ │
+ ├── security
+ │      SecurityConfig.java
+ │
+ ├── templates
+ │      index.html
+ │      login.html
+ │      hoteles.html
+ │      detalle.html
+ │      editar.html
+ │      nuevo.html
+ │      reservas.html
+ │      reserva-form.html
+ │
+ └── static
+        css
+          styles.css
+```
+
+---
+
+# Base de datos
+
+### Tabla hoteles
+
+```sql
+CREATE TABLE hotel (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100),
+    ciudad VARCHAR(100),
+    estrellas INT,
+    precio_noche DOUBLE
+);
+```
+
+### Tabla reservas
+
+```sql
+CREATE TABLE reservas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre_cliente VARCHAR(100),
+    email VARCHAR(100),
+    telefono VARCHAR(20),
+    fecha_entrada DATE,
+    fecha_salida DATE,
+    num_personas INT,
+    precio_total DOUBLE,
+    hotel_id INT,
+    FOREIGN KEY (hotel_id) REFERENCES hotel(id)
+);
+```
+
+---
+
+# Instalación y ejecución
+
+## 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/usuario/turismo4.git
+```
+
+## 2. Configurar la base de datos
+
+Editar el archivo:
+
+```
+application.properties
+```
+
+Ejemplo:
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/turismo
+spring.datasource.username=root
+spring.datasource.password=root
+spring.jpa.hibernate.ddl-auto=update
+```
+
+---
+
+## 3. Ejecutar la aplicación
+
+Desde Maven:
+
+```bash
+mvn spring-boot:run
+```
+
+La aplicación estará disponible en:
+
+```
+http://localhost:8080
+```
+
+---
+
+# Seguridad
+
+La aplicación utiliza **Spring Security** con gestión manual de sesión mediante **HttpSession**.
+
+El acceso a determinadas funcionalidades requiere que el usuario haya iniciado sesión previamente.
+
+---
+
+# Posibles mejoras
+
+- Cálculo automático del precio total de la reserva
+- Paginación de hoteles y reservas
+- Subida de imágenes para hoteles
+- Panel de administración
+- Despliegue en Docker
+- Mejora del diseño visual con Bootstrap o Tailwind
+
+---
+
+# Autor
+
+Proyecto desarrollado por **Ignacio Castillón**
+
+Asignatura: **Desarrollo de Interfaces**

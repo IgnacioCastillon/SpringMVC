@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle hotel</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<nav class="barra-navegacion">
+    <div class="contenedor-nav">
+        <a class="boton boton-gris" href="/hoteles">Volver</a>
+        <a th:href="@{/hoteles/editar/{id}(id=${hotel.id})}" class="boton boton-amarillo">Editar</a>
+
+        <a th:href="@{/reservas/nueva/{id}(id=${hotel.id})}" class="boton boton-verde">
+            Reservar
+        </a>
+
+        <form th:action="@{/hoteles/borrar}" method="post" style="display:inline;">
+            <input type="hidden" name="id" th:value="${hotel.id}">
+            <button type="submit" class="boton boton-rojo">
+                Borrar
+            </button>
+        </form>
+    </div>
+</nav>
+
+<div class="contenedor-principal">
+
+    <div class="tarjeta-hotel">
+
+        <div class="contenido-tarjeta">
+
+            <h1 class="nombre-hotel" th:text="${hotel.nombre}">
+                Nombre hotel
+            </h1>
+
+            <p class="dato-hotel">
+                <strong>Ciudad:</strong>
+                <span th:text="${hotel.ciudad}">Ciudad</span>
+            </p>
+
+            <p class="dato-hotel">
+                <strong>Estrellas:</strong>
+                <span th:text="${hotel.estrellas}">0</span>
+            </p>
+
+            <p class="dato-hotel">
+                <strong>Precio por noche:</strong>
+                <span th:text="${hotel.precioNoche}">0</span> €
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
