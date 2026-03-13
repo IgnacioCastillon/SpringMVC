@@ -1,7 +1,6 @@
-# Turismo4 – Aplicación Web de Gestión Turística
+# Aplicación Web de Gestión Turística
 
 ## Descripción
-**Turismo4** es una aplicación web desarrollada con **Spring Boot MVC** que permite gestionar información turística almacenada en una base de datos.
 
 La aplicación permite visualizar, crear, editar y consultar hoteles, además de realizar reservas mediante una interfaz web basada en **Thymeleaf**.
 
